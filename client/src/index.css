@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased selection:bg-indigo-500 selection:text-white;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism Panel styles */
+  .glass-card {
+    @apply bg-white/75 dark:bg-slate-800/75 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 shadow-xl;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:shadow-2xl hover:scale-[1.01] hover:bg-white/90 dark:hover:bg-slate-800/90;
+  }
+
+  /* Animated background gradients */
+  .bg-gradient-animate {
+    background: linear-gradient(-45deg, #e0f2fe, #f0fdf4, #faf5ff, #f8fafc);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  .dark .bg-gradient-animate {
+    background: linear-gradient(-45deg, #0f172a, #1e1b4b, #1e293b, #020617);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  /* Micro animations */
+  .scale-active {
+    @apply active:scale-[0.97] transition-all;
+  }
+}
+
+/* Custom Scrollbar configurations */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-slate-400 dark:hover:bg-slate-600;
+}
+
+/* Animations keys definitions */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
